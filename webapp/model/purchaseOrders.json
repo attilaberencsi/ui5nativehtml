@@ -1,0 +1,720 @@
+{
+	"company": "Contoso Manufacturing Europe",
+	"budget": {
+		"year": 2026,
+		"total": 2800000,
+		"spent": 2190430,
+		"currency": "EUR"
+	},
+	"suppliers": [
+		{
+			"id": "SUP-100",
+			"name": "Nordwind Industrial GmbH",
+			"initials": "NI",
+			"country": "Germany",
+			"city": "Hamburg",
+			"category": "Raw materials",
+			"rating": 4.7,
+			"onTimeRate": 96,
+			"contact": "procurement@nordwind.example"
+		},
+		{
+			"id": "SUP-200",
+			"name": "Alpine Office Supplies AG",
+			"initials": "AO",
+			"country": "Switzerland",
+			"city": "Zurich",
+			"category": "Office",
+			"rating": 4.3,
+			"onTimeRate": 91,
+			"contact": "orders@alpine-office.example"
+		},
+		{
+			"id": "SUP-300",
+			"name": "Danube Logistics Kft.",
+			"initials": "DL",
+			"country": "Hungary",
+			"city": "Budapest",
+			"category": "Logistics",
+			"rating": 4.5,
+			"onTimeRate": 88,
+			"contact": "sales@danube-logistics.example"
+		},
+		{
+			"id": "SUP-400",
+			"name": "Baltic Electronics Oy",
+			"initials": "BE",
+			"country": "Finland",
+			"city": "Espoo",
+			"category": "IT hardware",
+			"rating": 4.1,
+			"onTimeRate": 82,
+			"contact": "b2b@baltic-electronics.example"
+		},
+		{
+			"id": "SUP-500",
+			"name": "Iberia Packaging S.L.",
+			"initials": "IP",
+			"country": "Spain",
+			"city": "Valencia",
+			"category": "Packaging",
+			"rating": 3.9,
+			"onTimeRate": 79,
+			"contact": "comercial@iberia-pack.example"
+		},
+		{
+			"id": "SUP-600",
+			"name": "Tatra Machining s.r.o.",
+			"initials": "TM",
+			"country": "Slovakia",
+			"city": "Žilina",
+			"category": "Spare parts",
+			"rating": 4.6,
+			"onTimeRate": 94,
+			"contact": "orders@tatra-machining.example"
+		}
+	],
+	"orders": [
+		{
+			"id": "45001870",
+			"supplierId": "SUP-100",
+			"supplier": "Nordwind Industrial GmbH",
+			"supplierInitials": "NI",
+			"category": "Raw materials",
+			"buyer": "Anna Kovács",
+			"status": "Pending",
+			"statusText": "Pending approval",
+			"priority": "High",
+			"createdOn": "2026-11-19",
+			"deliveryDate": "2026-12-14",
+			"currency": "EUR",
+			"netAmount": 19200,
+			"items": [
+				{
+					"pos": 10,
+					"material": "Steel coil S235, 1.5 mm",
+					"quantity": 8,
+					"unit": "t",
+					"unitPrice": 870,
+					"amount": 6960
+				},
+				{
+					"pos": 20,
+					"material": "Copper wire 4 mm²",
+					"quantity": 4,
+					"unit": "km",
+					"unitPrice": 610,
+					"amount": 2440
+				},
+				{
+					"pos": 30,
+					"material": "Aluminium sheet 2 mm",
+					"quantity": 4,
+					"unit": "t",
+					"unitPrice": 2450,
+					"amount": 9800
+				}
+			]
+		},
+		{
+			"id": "45001877",
+			"supplierId": "SUP-200",
+			"supplier": "Alpine Office Supplies AG",
+			"supplierInitials": "AO",
+			"category": "Office",
+			"buyer": "Ben Müller",
+			"status": "Pending",
+			"statusText": "Pending approval",
+			"priority": "Low",
+			"createdOn": "2026-11-08",
+			"deliveryDate": "2026-12-17",
+			"currency": "EUR",
+			"netAmount": 1445,
+			"items": [
+				{
+					"pos": 10,
+					"material": "Ergonomic office chair",
+					"quantity": 5,
+					"unit": "pc",
+					"unitPrice": 289,
+					"amount": 1445
+				}
+			]
+		},
+		{
+			"id": "45001884",
+			"supplierId": "SUP-300",
+			"supplier": "Danube Logistics Kft.",
+			"supplierInitials": "DL",
+			"category": "Logistics",
+			"buyer": "Chiara Rossi",
+			"status": "Pending",
+			"statusText": "Pending approval",
+			"priority": "Low",
+			"createdOn": "2026-11-23",
+			"deliveryDate": "2026-12-21",
+			"currency": "EUR",
+			"netAmount": 925,
+			"items": [
+				{
+					"pos": 10,
+					"material": "Customs clearance",
+					"quantity": 5,
+					"unit": "case",
+					"unitPrice": 185,
+					"amount": 925
+				}
+			]
+		},
+		{
+			"id": "45001891",
+			"supplierId": "SUP-400",
+			"supplier": "Baltic Electronics Oy",
+			"supplierInitials": "BE",
+			"category": "IT hardware",
+			"buyer": "David Novak",
+			"status": "Approved",
+			"statusText": "Approved",
+			"priority": "Medium",
+			"createdOn": "2026-11-23",
+			"deliveryDate": "2026-12-14",
+			"currency": "EUR",
+			"netAmount": 5356,
+			"items": [
+				{
+					"pos": 10,
+					"material": "27\" monitor USB-C",
+					"quantity": 10,
+					"unit": "pc",
+					"unitPrice": 329,
+					"amount": 3290
+				},
+				{
+					"pos": 20,
+					"material": "Laptop 14\" business",
+					"quantity": 1,
+					"unit": "pc",
+					"unitPrice": 1190,
+					"amount": 1190
+				},
+				{
+					"pos": 30,
+					"material": "Docking station",
+					"quantity": 4,
+					"unit": "pc",
+					"unitPrice": 219,
+					"amount": 876
+				}
+			]
+		},
+		{
+			"id": "45001898",
+			"supplierId": "SUP-500",
+			"supplier": "Iberia Packaging S.L.",
+			"supplierInitials": "IP",
+			"category": "Packaging",
+			"buyer": "Elif Yılmaz",
+			"status": "Approved",
+			"statusText": "Approved",
+			"priority": "High",
+			"createdOn": "2026-11-03",
+			"deliveryDate": "2026-12-13",
+			"currency": "EUR",
+			"netAmount": 5050.0,
+			"items": [
+				{
+					"pos": 10,
+					"material": "Corrugated box 60×40×40",
+					"quantity": 1000,
+					"unit": "pc",
+					"unitPrice": 1.85,
+					"amount": 1850.0
+				},
+				{
+					"pos": 20,
+					"material": "Euro pallet EPAL",
+					"quantity": 200,
+					"unit": "pc",
+					"unitPrice": 16,
+					"amount": 3200
+				}
+			]
+		},
+		{
+			"id": "45001905",
+			"supplierId": "SUP-600",
+			"supplier": "Tatra Machining s.r.o.",
+			"supplierInitials": "TM",
+			"category": "Spare parts",
+			"buyer": "Anna Kovács",
+			"status": "Ordered",
+			"statusText": "Ordered",
+			"priority": "Medium",
+			"createdOn": "2026-11-18",
+			"deliveryDate": "2026-12-04",
+			"currency": "EUR",
+			"netAmount": 19596,
+			"items": [
+				{
+					"pos": 10,
+					"material": "Hydraulic seal kit",
+					"quantity": 1,
+					"unit": "kit",
+					"unitPrice": 96,
+					"amount": 96
+				},
+				{
+					"pos": 20,
+					"material": "Gearbox shaft",
+					"quantity": 25,
+					"unit": "pc",
+					"unitPrice": 780,
+					"amount": 19500
+				}
+			]
+		},
+		{
+			"id": "45001912",
+			"supplierId": "SUP-100",
+			"supplier": "Nordwind Industrial GmbH",
+			"supplierInitials": "NI",
+			"category": "Raw materials",
+			"buyer": "Ben Müller",
+			"status": "Ordered",
+			"statusText": "Ordered",
+			"priority": "Medium",
+			"createdOn": "2026-11-21",
+			"deliveryDate": "2026-12-20",
+			"currency": "EUR",
+			"netAmount": 6100,
+			"items": [
+				{
+					"pos": 10,
+					"material": "Copper wire 4 mm²",
+					"quantity": 10,
+					"unit": "km",
+					"unitPrice": 610,
+					"amount": 6100
+				}
+			]
+		},
+		{
+			"id": "45001919",
+			"supplierId": "SUP-200",
+			"supplier": "Alpine Office Supplies AG",
+			"supplierInitials": "AO",
+			"category": "Office",
+			"buyer": "Chiara Rossi",
+			"status": "InTransit",
+			"statusText": "In transit",
+			"priority": "High",
+			"createdOn": "2026-11-08",
+			"deliveryDate": "2026-12-28",
+			"currency": "EUR",
+			"netAmount": 33743,
+			"items": [
+				{
+					"pos": 10,
+					"material": "Ergonomic office chair",
+					"quantity": 5,
+					"unit": "pc",
+					"unitPrice": 289,
+					"amount": 1445
+				},
+				{
+					"pos": 20,
+					"material": "Printer paper A4 (box)",
+					"quantity": 1000,
+					"unit": "box",
+					"unitPrice": 31,
+					"amount": 31000
+				},
+				{
+					"pos": 30,
+					"material": "Standing desk 160 cm",
+					"quantity": 2,
+					"unit": "pc",
+					"unitPrice": 649,
+					"amount": 1298
+				}
+			]
+		},
+		{
+			"id": "45001926",
+			"supplierId": "SUP-300",
+			"supplier": "Danube Logistics Kft.",
+			"supplierInitials": "DL",
+			"category": "Logistics",
+			"buyer": "David Novak",
+			"status": "InTransit",
+			"statusText": "In transit",
+			"priority": "High",
+			"createdOn": "2026-09-12",
+			"deliveryDate": "2026-12-12",
+			"currency": "EUR",
+			"netAmount": 42740,
+			"items": [
+				{
+					"pos": 10,
+					"material": "Warehouse pallet slot (month)",
+					"quantity": 1000,
+					"unit": "slot",
+					"unitPrice": 42,
+					"amount": 42000
+				},
+				{
+					"pos": 20,
+					"material": "Customs clearance",
+					"quantity": 4,
+					"unit": "case",
+					"unitPrice": 185,
+					"amount": 740
+				}
+			]
+		},
+		{
+			"id": "45001933",
+			"supplierId": "SUP-400",
+			"supplier": "Baltic Electronics Oy",
+			"supplierInitials": "BE",
+			"category": "IT hardware",
+			"buyer": "Elif Yılmaz",
+			"status": "InTransit",
+			"statusText": "In transit",
+			"priority": "Low",
+			"createdOn": "2026-10-13",
+			"deliveryDate": "2026-12-09",
+			"currency": "EUR",
+			"netAmount": 11880,
+			"items": [
+				{
+					"pos": 10,
+					"material": "27\" monitor USB-C",
+					"quantity": 5,
+					"unit": "pc",
+					"unitPrice": 329,
+					"amount": 1645
+				},
+				{
+					"pos": 20,
+					"material": "Laptop 14\" business",
+					"quantity": 4,
+					"unit": "pc",
+					"unitPrice": 1190,
+					"amount": 4760
+				},
+				{
+					"pos": 30,
+					"material": "Docking station",
+					"quantity": 25,
+					"unit": "pc",
+					"unitPrice": 219,
+					"amount": 5475
+				}
+			]
+		},
+		{
+			"id": "45001940",
+			"supplierId": "SUP-500",
+			"supplier": "Iberia Packaging S.L.",
+			"supplierInitials": "IP",
+			"category": "Packaging",
+			"buyer": "Anna Kovács",
+			"status": "Delivered",
+			"statusText": "Delivered",
+			"priority": "Medium",
+			"createdOn": "2026-06-26",
+			"deliveryDate": "2026-11-11",
+			"currency": "EUR",
+			"netAmount": 7025.0,
+			"items": [
+				{
+					"pos": 10,
+					"material": "Euro pallet EPAL",
+					"quantity": 200,
+					"unit": "pc",
+					"unitPrice": 16,
+					"amount": 3200
+				},
+				{
+					"pos": 20,
+					"material": "Corrugated box 60×40×40",
+					"quantity": 500,
+					"unit": "pc",
+					"unitPrice": 1.85,
+					"amount": 925.0
+				},
+				{
+					"pos": 30,
+					"material": "Stretch film 23 µm",
+					"quantity": 200,
+					"unit": "roll",
+					"unitPrice": 14.5,
+					"amount": 2900.0
+				}
+			]
+		},
+		{
+			"id": "45001947",
+			"supplierId": "SUP-600",
+			"supplier": "Tatra Machining s.r.o.",
+			"supplierInitials": "TM",
+			"category": "Spare parts",
+			"buyer": "Ben Müller",
+			"status": "Delivered",
+			"statusText": "Delivered",
+			"priority": "Medium",
+			"createdOn": "2026-07-21",
+			"deliveryDate": "2026-11-16",
+			"currency": "EUR",
+			"netAmount": 8940,
+			"items": [
+				{
+					"pos": 10,
+					"material": "CNC spindle bearing",
+					"quantity": 12,
+					"unit": "pc",
+					"unitPrice": 420,
+					"amount": 5040
+				},
+				{
+					"pos": 20,
+					"material": "Gearbox shaft",
+					"quantity": 5,
+					"unit": "pc",
+					"unitPrice": 780,
+					"amount": 3900
+				}
+			]
+		},
+		{
+			"id": "45001954",
+			"supplierId": "SUP-100",
+			"supplier": "Nordwind Industrial GmbH",
+			"supplierInitials": "NI",
+			"category": "Raw materials",
+			"buyer": "Chiara Rossi",
+			"status": "Delivered",
+			"statusText": "Delivered",
+			"priority": "High",
+			"createdOn": "2026-08-12",
+			"deliveryDate": "2026-11-08",
+			"currency": "EUR",
+			"netAmount": 47460,
+			"items": [
+				{
+					"pos": 10,
+					"material": "Aluminium sheet 2 mm",
+					"quantity": 8,
+					"unit": "t",
+					"unitPrice": 2450,
+					"amount": 19600
+				},
+				{
+					"pos": 20,
+					"material": "Steel coil S235, 1.5 mm",
+					"quantity": 18,
+					"unit": "t",
+					"unitPrice": 870,
+					"amount": 15660
+				},
+				{
+					"pos": 30,
+					"material": "Copper wire 4 mm²",
+					"quantity": 20,
+					"unit": "km",
+					"unitPrice": 610,
+					"amount": 12200
+				}
+			]
+		},
+		{
+			"id": "45001961",
+			"supplierId": "SUP-200",
+			"supplier": "Alpine Office Supplies AG",
+			"supplierInitials": "AO",
+			"category": "Office",
+			"buyer": "David Novak",
+			"status": "Delivered",
+			"statusText": "Delivered",
+			"priority": "Medium",
+			"createdOn": "2026-09-26",
+			"deliveryDate": "2026-11-22",
+			"currency": "EUR",
+			"netAmount": 17954,
+			"items": [
+				{
+					"pos": 10,
+					"material": "Standing desk 160 cm",
+					"quantity": 2,
+					"unit": "pc",
+					"unitPrice": 649,
+					"amount": 1298
+				},
+				{
+					"pos": 20,
+					"material": "Ergonomic office chair",
+					"quantity": 4,
+					"unit": "pc",
+					"unitPrice": 289,
+					"amount": 1156
+				},
+				{
+					"pos": 30,
+					"material": "Printer paper A4 (box)",
+					"quantity": 500,
+					"unit": "box",
+					"unitPrice": 31,
+					"amount": 15500
+				}
+			]
+		},
+		{
+			"id": "45001968",
+			"supplierId": "SUP-300",
+			"supplier": "Danube Logistics Kft.",
+			"supplierInitials": "DL",
+			"category": "Logistics",
+			"buyer": "Elif Yılmaz",
+			"status": "Overdue",
+			"statusText": "Overdue",
+			"priority": "Low",
+			"createdOn": "2026-10-22",
+			"deliveryDate": "2026-11-08",
+			"currency": "EUR",
+			"netAmount": 76685,
+			"items": [
+				{
+					"pos": 10,
+					"material": "FTL transport Budapest–Munich",
+					"quantity": 25,
+					"unit": "trip",
+					"unitPrice": 1380,
+					"amount": 34500
+				},
+				{
+					"pos": 20,
+					"material": "Warehouse pallet slot (month)",
+					"quantity": 1000,
+					"unit": "slot",
+					"unitPrice": 42,
+					"amount": 42000
+				},
+				{
+					"pos": 30,
+					"material": "Customs clearance",
+					"quantity": 1,
+					"unit": "case",
+					"unitPrice": 185,
+					"amount": 185
+				}
+			]
+		},
+		{
+			"id": "45001975",
+			"supplierId": "SUP-400",
+			"supplier": "Baltic Electronics Oy",
+			"supplierInitials": "BE",
+			"category": "IT hardware",
+			"buyer": "Anna Kovács",
+			"status": "Overdue",
+			"statusText": "Overdue",
+			"priority": "Low",
+			"createdOn": "2026-06-15",
+			"deliveryDate": "2026-11-05",
+			"currency": "EUR",
+			"netAmount": 12430,
+			"items": [
+				{
+					"pos": 10,
+					"material": "27\" monitor USB-C",
+					"quantity": 10,
+					"unit": "pc",
+					"unitPrice": 329,
+					"amount": 3290
+				},
+				{
+					"pos": 20,
+					"material": "Docking station",
+					"quantity": 20,
+					"unit": "pc",
+					"unitPrice": 219,
+					"amount": 4380
+				},
+				{
+					"pos": 30,
+					"material": "Laptop 14\" business",
+					"quantity": 4,
+					"unit": "pc",
+					"unitPrice": 1190,
+					"amount": 4760
+				}
+			]
+		}
+	],
+	"monthlySpend": [
+		{
+			"month": "Jun",
+			"amount": 182400
+		},
+		{
+			"month": "Jul",
+			"amount": 205900
+		},
+		{
+			"month": "Aug",
+			"amount": 164300
+		},
+		{
+			"month": "Sep",
+			"amount": 231750
+		},
+		{
+			"month": "Oct",
+			"amount": 248100
+		},
+		{
+			"month": "Nov",
+			"amount": 226480
+		}
+	],
+	"statusFilters": [
+		{
+			"key": "All",
+			"text": "All"
+		},
+		{
+			"key": "Pending",
+			"text": "Pending approval"
+		},
+		{
+			"key": "Approved",
+			"text": "Approved"
+		},
+		{
+			"key": "Ordered",
+			"text": "Ordered"
+		},
+		{
+			"key": "InTransit",
+			"text": "In transit"
+		},
+		{
+			"key": "Delivered",
+			"text": "Delivered"
+		},
+		{
+			"key": "Overdue",
+			"text": "Overdue"
+		}
+	],
+	"selected": {
+		"id": "",
+		"status": "",
+		"statusText": "",
+		"items": [],
+		"supplierDetails": {
+			"contact": ""
+		}
+	}
+}

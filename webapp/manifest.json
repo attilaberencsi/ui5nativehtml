@@ -1,0 +1,76 @@
+{
+	"_version": "1.60.0",
+	"sap.app": {
+		"id": "demo.po.bento",
+		"type": "application",
+		"i18n": {
+			"bundleName": "demo.po.bento.i18n.i18n",
+			"supportedLocales": [
+				""
+			],
+			"fallbackLocale": ""
+		},
+		"title": "{{appTitle}}",
+		"description": "{{appDescription}}",
+		"applicationVersion": {
+			"version": "1.0.0"
+		},
+		"dataSources": {
+			"purchaseOrders": {
+				"uri": "model/purchaseOrders.json",
+				"type": "JSON"
+			}
+		}
+	},
+	"sap.ui": {
+		"technology": "UI5",
+		"deviceTypes": {
+			"desktop": true,
+			"tablet": true,
+			"phone": true
+		}
+	},
+	"sap.ui5": {
+		"rootView": {
+			"viewName": "demo.po.bento.view.Main",
+			"type": "XML",
+			"id": "main"
+		},
+		"dependencies": {
+			"minUI5Version": "1.154.0",
+			"libs": {
+				"sap.ui.core": {},
+				"sap.m": {},
+				"sap.html": {}
+			}
+		},
+		"models": {
+			"i18n": {
+				"type": "sap.ui.model.resource.ResourceModel",
+				"settings": {
+					"bundleName": "demo.po.bento.i18n.i18n",
+					"supportedLocales": [
+						""
+					],
+					"fallbackLocale": "",
+					"async": true
+				}
+			},
+			"": {
+				"type": "sap.ui.model.json.JSONModel",
+				"dataSource": "purchaseOrders"
+			}
+		},
+		"resources": {
+			"css": [
+				{
+					"uri": "css/style.css"
+				}
+			]
+		},
+		"contentDensities": {
+			"compact": true,
+			"cozy": true
+		}
+	}
+}
