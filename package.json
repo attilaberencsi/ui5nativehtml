@@ -1,0 +1,14 @@
+{
+  "name": "ui5nativehtml",
+  "version": "1.0.0",
+  "description": "Purchase order bento dashboard built with native HTML (sap.html) in OpenUI5 XML views",
+  "private": true,
+  "license": "MIT",
+  "scripts": {
+    "start": "ui5 serve -o index.html",
+    "serve": "ui5 serve"
+  },
+  "devDependencies": {
+    "@ui5/cli": "^4.0.0"
+  }
+}

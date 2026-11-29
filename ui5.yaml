@@ -1,0 +1,12 @@
+specVersion: "4.0"
+metadata:
+  name: demo.po.bento
+type: application
+framework:
+  name: OpenUI5
+  version: "1.154.0"
+  libraries:
+    - name: sap.ui.core
+    - name: sap.m
+    - name: sap.html
+    - name: themelib_sap_horizon

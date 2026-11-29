@@ -1,0 +1,318 @@
+<mvc:View
+	controllerName="demo.po.bento.controller.Main"
+	displayBlock="true"
+	xmlns:mvc="sap.ui.core.mvc"
+	xmlns:m="sap.m"
+	xmlns:core="sap.ui.core"
+	xmlns:html="sap.html">
+
+	<!--
+		Everything prefixed with "html:" is a native HTML element from the sap.html library (OpenUI5 1.154+).
+		Plain bindings such as {supplier} are written as text content. Bindings that use a controller
+		formatter ('.formatX') go into the "text" attribute instead, because in 1.154 text content
+		is not resolved against the controller.
+		Each one is a real UI5 control, so data binding, the "children" aggregation and controller
+		event handlers work. Layout and styling come only from css/style.css. Following the sap.html
+		rules, there are no inline styles, scripts or on* attributes here.
+	-->
+	<html:div class="po-app">
+
+		<!-- ============================ Page header ============================ -->
+		<html:header class="po-header">
+			<html:hgroup class="po-header__title">
+				<html:p class="po-eyebrow">{/company}</html:p>
+				<html:h1>Purchase orders</html:h1>
+			</html:hgroup>
+
+			<html:div class="po-header__tools">
+				<!-- sap.m controls mixed into native HTML -->
+				<m:SearchField
+					class="po-search"
+					width="18rem"
+					placeholder="Search PO, supplier, buyer…"
+					liveChange=".onSearch"
+					search=".onSearch" />
+				<html:button type="button" class="po-btn po-btn--ghost" click=".onShuffle">Shuffle spend</html:button>
+			</html:div>
+		</html:header>
+
+		<!-- ============================ Bento grid ============================ -->
+		<html:main class="bento">
+
+			<!-- KPI: open order value (hero tile) -->
+			<html:section class="tile tile--hero kpi">
+				<html:p class="tile__label">Open order value</html:p>
+				<html:p class="kpi__value" text="{path: '/kpi/openValue', formatter: '.formatCurrency'}" />
+				<html:p class="kpi__hint">
+					<html:strong>{/kpi/openCount}</html:strong>
+					<html:span>open purchase orders across all suppliers</html:span>
+				</html:p>
+				<html:div class="budget">
+					<html:div class="budget__row">
+						<html:span>Budget {/budget/year} used</html:span>
+						<html:strong text="{path: '/kpi/budgetUsed', formatter: '.formatPercent'}" />
+					</html:div>
+					<html:meter class="budget__meter" min="0" max="100" low="70" high="90" optimum="50" value="{/kpi/budgetUsed}" />
+					<html:p class="budget__foot" text="{path: '/kpi/budgetLeft', formatter: '.formatShortCurrency'} left of {path: '/budget/total', formatter: '.formatShortCurrency'}" />
+				</html:div>
+			</html:section>
+
+			<!-- KPI: pending approvals -->
+			<html:section class="tile kpi kpi--accent-amber">
+				<html:p class="tile__label">Awaiting approval</html:p>
+				<html:p class="kpi__value">{/kpi/pendingCount}</html:p>
+				<html:p class="kpi__hint">Purchase orders in the approval queue</html:p>
+			</html:section>
+
+			<!-- KPI: overdue -->
+			<html:section class="tile kpi kpi--accent-red">
+				<html:p class="tile__label">Overdue deliveries</html:p>
+				<html:p class="kpi__value">{/kpi/overdueCount}</html:p>
+				<html:p class="kpi__hint">Past the confirmed delivery date</html:p>
+			</html:section>
+
+			<!-- KPI: on-time rate -->
+			<html:section class="tile kpi kpi--accent-green">
+				<html:p class="tile__label">On-time delivery</html:p>
+				<html:p class="kpi__value" text="{path: '/kpi/onTimeRate', formatter: '.formatPercent'}" />
+				<html:p class="kpi__hint">Delivered vs. delivered and overdue</html:p>
+			</html:section>
+
+			<!-- Monthly spend: vertical native <progress> bars, cloned through the "children" aggregation -->
+			<html:section class="tile tile--spend">
+				<html:header class="tile__head">
+					<html:h2>Monthly spend</html:h2>
+					<html:span class="tile__meta" text="{path: '/spendTotal', formatter: '.formatShortCurrency'} in 6 months" />
+				</html:header>
+				<html:ol class="spend-chart" children="{/monthlySpend}">
+					<html:li class="spend-chart__col">
+						<html:span class="spend-chart__value" text="{path: 'amount', formatter: '.formatShortCurrency'}" />
+						<html:progress class="spend-chart__bar" value="{amount}" max="{max}" />
+						<html:span class="spend-chart__label">{month}</html:span>
+					</html:li>
+				</html:ol>
+			</html:section>
+
+			<!-- Status breakdown -->
+			<html:section class="tile tile--status">
+				<html:header class="tile__head">
+					<html:h2>Status</html:h2>
+				</html:header>
+				<html:ul class="status-list" children="{/statusSummary}">
+					<html:li class="status-list__row" data-status="{key}">
+						<html:span class="dot" />
+						<html:span class="status-list__name">{text}</html:span>
+						<html:strong class="status-list__count">{count}</html:strong>
+						<html:progress class="status-list__bar" value="{count}" max="{max}" />
+					</html:li>
+				</html:ul>
+			</html:section>
+
+			<!-- Approval queue: native list with sap.m.Buttons inside each cloned row -->
+			<html:section class="tile tile--approvals">
+				<html:header class="tile__head">
+					<html:h2>Approval queue</html:h2>
+					<html:span class="pill" data-status="Pending">{/kpi/pendingCount} waiting</html:span>
+				</html:header>
+				<html:ul class="approvals" children="{
+						path: '/orders',
+						filters: [{ path: 'status', operator: 'EQ', value1: 'Pending' }],
+						templateShareable: false
+					}">
+					<html:li class="approvals__row">
+						<html:div class="approvals__info">
+							<html:strong>PO {id}</html:strong>
+							<html:span>{supplier}</html:span>
+							<html:small text="{buyer} · {path: 'createdOn', formatter: '.formatDate'}" />
+						</html:div>
+						<html:data class="approvals__amount" value="{netAmount}" text="{path: 'netAmount', formatter: '.formatCurrency'}" />
+						<html:div class="approvals__actions">
+							<m:Button text="Approve" type="Accept" press=".onApprove" />
+							<m:Button icon="sap-icon://decline" type="Reject" tooltip="Reject" press=".onReject" />
+						</html:div>
+					</html:li>
+				</html:ul>
+				<html:p class="empty">The approval queue is empty.</html:p>
+			</html:section>
+
+			<!-- Spend by category: native <meter> -->
+			<html:section class="tile tile--category">
+				<html:header class="tile__head">
+					<html:h2>Spend by category</html:h2>
+				</html:header>
+				<html:dl class="category-list" children="{/categorySpend}">
+					<html:div class="category-list__row">
+						<html:dt>{category}</html:dt>
+						<html:dd text="{path: 'amount', formatter: '.formatShortCurrency'}" />
+						<html:meter class="category-list__meter" min="0" max="{max}" value="{amount}" />
+					</html:div>
+				</html:dl>
+			</html:section>
+
+			<!-- Purchase order cards: a CSS grid whose cards are cloned per order -->
+			<html:section class="tile tile--orders">
+				<html:header class="tile__head tile__head--wrap">
+					<html:h2>Purchase orders <html:small class="tile__meta">{/visibleCount} shown</html:small></html:h2>
+					<m:SegmentedButton class="po-segmented" selectedKey="All" selectionChange=".onStatusChange" items="{/statusFilters}">
+						<m:items>
+							<m:SegmentedButtonItem key="{key}" text="{text}" />
+						</m:items>
+					</m:SegmentedButton>
+				</html:header>
+
+				<html:div id="orderGrid" class="order-grid" children="{
+						path: '/orders',
+						sorter: { path: 'createdOn', descending: true },
+						templateShareable: false
+					}">
+					<html:article class="order-card" data-status="{status}" data-priority="{priority}" click=".onOrderPress">
+						<html:header class="order-card__head">
+							<html:span class="avatar">{supplierInitials}</html:span>
+							<html:div class="order-card__title">
+								<html:h3>PO {id}</html:h3>
+								<html:p>{supplier}</html:p>
+							</html:div>
+							<html:span class="pill" data-status="{status}">{statusText}</html:span>
+						</html:header>
+						<html:p class="order-card__amount" text="{path: 'netAmount', formatter: '.formatCurrency'}" />
+						<html:dl class="order-card__facts">
+							<html:div>
+								<html:dt>Category</html:dt>
+								<html:dd>{category}</html:dd>
+							</html:div>
+							<html:div>
+								<html:dt>Delivery</html:dt>
+								<html:dd text="{path: 'deliveryDate', formatter: '.formatDate'}" />
+							</html:div>
+							<html:div>
+								<html:dt>Buyer</html:dt>
+								<html:dd>{buyer}</html:dd>
+							</html:div>
+						</html:dl>
+						<html:footer class="order-card__foot">
+							<html:span class="prio" data-priority="{priority}">{priority} priority</html:span>
+							<html:button type="button" class="po-btn po-btn--link">View details</html:button>
+						</html:footer>
+					</html:article>
+				</html:div>
+			</html:section>
+
+			<!-- Selected order detail: native table, rows cloned from the line items -->
+			<html:section class="tile tile--detail" data-status="{/selected/status}">
+				<html:header class="tile__head">
+					<html:hgroup>
+						<html:p class="tile__label">Selected order</html:p>
+						<html:h2>PO {/selected/id}</html:h2>
+					</html:hgroup>
+					<html:span class="pill" data-status="{/selected/status}">{/selected/statusText}</html:span>
+				</html:header>
+
+				<html:div class="supplier-card">
+					<html:span class="avatar avatar--lg">{/selected/supplierDetails/initials}</html:span>
+					<html:address>
+						<html:strong>{/selected/supplierDetails/name}</html:strong>
+						<html:span>{/selected/supplierDetails/city}, {/selected/supplierDetails/country}</html:span>
+						<html:a href="mailto:{/selected/supplierDetails/contact}">{/selected/supplierDetails/contact}</html:a>
+					</html:address>
+				</html:div>
+
+				<html:table class="items">
+					<html:thead>
+						<html:tr>
+							<html:th scope="col">Pos.</html:th>
+							<html:th scope="col">Material</html:th>
+							<html:th scope="col" class="num">Qty</html:th>
+							<html:th scope="col" class="num">Amount</html:th>
+						</html:tr>
+					</html:thead>
+					<html:tbody children="{path: '/selected/items', templateShareable: false}">
+						<html:tr>
+							<html:td>{pos}</html:td>
+							<html:td>{material}</html:td>
+							<html:td class="num" text="{parts: ['quantity', 'unit'], formatter: '.formatQuantity'}" />
+							<html:td class="num" text="{path: 'amount', formatter: '.formatCurrency'}" />
+						</html:tr>
+					</html:tbody>
+					<html:tfoot>
+						<html:tr>
+							<html:th scope="row" colspan="3">Net total</html:th>
+							<html:td class="num" text="{path: '/selected/netAmount', formatter: '.formatCurrency'}" />
+						</html:tr>
+					</html:tfoot>
+				</html:table>
+
+				<html:details class="detail-more">
+					<html:summary>Order metadata</html:summary>
+					<html:dl class="kv">
+						<html:dt>Created</html:dt>
+						<html:dd text="{path: '/selected/createdOn', formatter: '.formatDate'}" />
+						<html:dt>Requested delivery</html:dt>
+						<html:dd text="{path: '/selected/deliveryDate', formatter: '.formatDate'}" />
+						<html:dt>Buyer</html:dt>
+						<html:dd>{/selected/buyer}</html:dd>
+						<html:dt>Priority</html:dt>
+						<html:dd>{/selected/priority}</html:dd>
+					</html:dl>
+				</html:details>
+			</html:section>
+
+			<!-- Top suppliers: native table -->
+			<html:section class="tile tile--suppliers">
+				<html:header class="tile__head">
+					<html:h2>Top suppliers</html:h2>
+				</html:header>
+				<html:table class="suppliers">
+					<html:thead>
+						<html:tr>
+							<html:th scope="col">Supplier</html:th>
+							<html:th scope="col" class="num">POs</html:th>
+							<html:th scope="col" class="num">Volume</html:th>
+							<html:th scope="col" class="num">On time</html:th>
+							<html:th scope="col" class="num">Rating</html:th>
+						</html:tr>
+					</html:thead>
+					<html:tbody children="{/topSuppliers}">
+						<html:tr>
+							<html:td>
+								<html:div class="supplier-cell">
+									<html:span class="avatar avatar--sm">{initials}</html:span>
+									<html:div>
+										<html:strong>{name}</html:strong>
+										<html:small>{category} · {country}</html:small>
+									</html:div>
+								</html:div>
+							</html:td>
+							<html:td class="num">{orderCount}</html:td>
+							<html:td class="num" text="{path: 'volume', formatter: '.formatShortCurrency'}" />
+							<html:td class="num">{onTimeRate} %</html:td>
+							<html:td class="num" text="{path: 'rating', formatter: '.formatRating'}" />
+						</html:tr>
+					</html:tbody>
+				</html:table>
+			</html:section>
+
+			<!-- Upcoming deliveries: native ordered list with <time> -->
+			<html:section class="tile tile--deliveries">
+				<html:header class="tile__head">
+					<html:h2>Upcoming deliveries</html:h2>
+				</html:header>
+				<html:ol class="timeline" children="{/upcoming}">
+					<html:li class="timeline__item" data-status="{status}">
+						<html:time datetime="{deliveryDate}" text="{path: 'deliveryDate', formatter: '.formatDate'}" />
+						<html:strong>PO {id}</html:strong>
+						<html:span>{supplier}</html:span>
+					</html:li>
+				</html:ol>
+			</html:section>
+
+		</html:main>
+
+		<html:footer class="po-footer">
+			<html:p>
+				<html:span>Built with native HTML via the</html:span>
+				<html:code>sap.html</html:code>
+				<html:span>library of OpenUI5. Layout uses CSS Grid only, with mock data.</html:span>
+			</html:p>
+		</html:footer>
+	</html:div>
+</mvc:View>

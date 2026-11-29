@@ -1,0 +1,813 @@
+/*
+ * Purchase Order Bento: all styling for the native HTML (sap.html) view.
+ * sap.html ships no styles, so the app owns the whole look.
+ * Theme parameters (--sap*) come from the active UI5 theme (sap_horizon) so the
+ * native HTML blends with the sap.m controls, and dark themes work too.
+ */
+
+.po-app {
+	--po-bg: var(--sapBackgroundColor, #f5f6f7);
+	--po-tile: var(--sapTile_Background, #fff);
+	--po-text: var(--sapTextColor, #1d2d3e);
+	--po-muted: var(--sapContent_LabelColor, #556b82);
+	--po-border: var(--sapTile_BorderColor, transparent);
+	--po-brand: var(--sapBrandColor, #0070f2);
+	--po-radius: 1rem;
+	--po-gap: 1rem;
+	--po-shadow: 0 0 0.125rem rgba(34, 53, 72, 0.15), 0 0.125rem 0.5rem rgba(34, 53, 72, 0.08);
+
+	--st-pending: #c35500;
+	--st-approved: #0070f2;
+	--st-ordered: #7858ff;
+	--st-intransit: #07838f;
+	--st-delivered: #188918;
+	--st-overdue: #d20a0a;
+	--st-rejected: #5b738b;
+
+	box-sizing: border-box;
+	height: 100%;
+	overflow-y: auto;
+	padding: 1.5rem clamp(1rem, 3vw, 2.5rem) 2rem;
+	background: var(--po-bg);
+	color: var(--po-text);
+	font-family: var(--sapFontFamily, "72", "72full", Arial, Helvetica, sans-serif);
+	font-size: 0.875rem;
+	line-height: 1.4;
+}
+
+.po-app *,
+.po-app *::before,
+.po-app *::after {
+	box-sizing: inherit;
+}
+
+.po-app h1,
+.po-app h2,
+.po-app h3,
+.po-app p,
+.po-app dl,
+.po-app dd,
+.po-app ul,
+.po-app ol {
+	margin: 0;
+	padding: 0;
+}
+
+.po-app ul,
+.po-app ol {
+	list-style: none;
+}
+
+/* ---------------------------------------------------------------- Header */
+
+.po-header {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: flex-end;
+	justify-content: space-between;
+	gap: 1rem;
+	margin-bottom: 1.25rem;
+}
+
+.po-header h1 {
+	font-size: clamp(1.5rem, 2.5vw, 2rem);
+	font-weight: 700;
+	letter-spacing: -0.02em;
+}
+
+.po-eyebrow,
+.tile__label {
+	color: var(--po-muted);
+	font-size: 0.75rem;
+	font-weight: 600;
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+}
+
+.po-header__tools {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.5rem;
+}
+
+/* ---------------------------------------------------------------- Native buttons */
+
+.po-btn {
+	font: inherit;
+	font-weight: 600;
+	cursor: pointer;
+	border-radius: 0.5rem;
+	transition: background-color 0.15s, color 0.15s;
+}
+
+.po-btn:focus-visible {
+	outline: 2px solid var(--po-brand);
+	outline-offset: 2px;
+}
+
+.po-btn--ghost {
+	padding: 0.45rem 0.9rem;
+	border: 1px solid var(--po-brand);
+	background: transparent;
+	color: var(--po-brand);
+}
+
+.po-btn--ghost:hover {
+	background: var(--po-brand);
+	color: #fff;
+}
+
+.po-btn--link {
+	padding: 0.25rem 0.5rem;
+	border: 0;
+	background: transparent;
+	color: var(--po-brand);
+}
+
+.po-btn--link:hover {
+	background: color-mix(in srgb, var(--po-brand) 10%, transparent);
+}
+
+/* ---------------------------------------------------------------- Bento grid */
+
+.bento {
+	display: grid;
+	gap: var(--po-gap);
+	grid-template-columns: repeat(12, minmax(0, 1fr));
+	grid-auto-flow: row dense;
+	grid-template-areas:
+		"hero hero hero hero kpi1 kpi1 kpi2 kpi2 kpi3 kpi3 stat stat"
+		"hero hero hero hero spnd spnd spnd spnd spnd spnd stat stat"
+		"appr appr appr appr spnd spnd spnd spnd spnd spnd catg catg"
+		"appr appr appr appr dlvr dlvr dlvr supp supp supp supp supp"
+		"ordr ordr ordr ordr ordr ordr ordr ordr dtl  dtl  dtl  dtl ";
+}
+
+.tile--hero       { grid-area: hero; }
+.kpi--accent-amber { grid-area: kpi1; }
+.kpi--accent-red   { grid-area: kpi2; }
+.kpi--accent-green { grid-area: kpi3; }
+.tile--spend      { grid-area: spnd; }
+.tile--status     { grid-area: stat; }
+.tile--approvals  { grid-area: appr; }
+.tile--category   { grid-area: catg; }
+.tile--orders     { grid-area: ordr; }
+.tile--detail     { grid-area: dtl; align-self: start; position: sticky; top: 0; }
+.tile--suppliers  { grid-area: supp; }
+.tile--deliveries { grid-area: dlvr; }
+
+/* Medium screens: 6 columns */
+@media (max-width: 1280px) {
+	.bento {
+		grid-template-columns: repeat(6, minmax(0, 1fr));
+		grid-template-areas:
+			"hero hero hero kpi1 kpi1 kpi1"
+			"hero hero hero kpi2 kpi2 kpi2"
+			"hero hero hero kpi3 kpi3 kpi3"
+			"spnd spnd spnd spnd stat stat"
+			"appr appr appr catg catg catg"
+			"supp supp supp supp dlvr dlvr"
+			"ordr ordr ordr ordr ordr ordr"
+			"dtl  dtl  dtl  dtl  dtl  dtl ";
+	}
+
+	.tile--detail { position: static; }
+}
+
+/* Small screens: one column, the hero tile stays on top (the bento "wraps around") */
+@media (max-width: 720px) {
+	.bento {
+		grid-template-columns: minmax(0, 1fr);
+		grid-template-areas: "hero" "kpi1" "kpi2" "kpi3" "appr" "spnd" "stat" "catg" "ordr" "dtl" "supp" "dlvr";
+	}
+}
+
+/* ---------------------------------------------------------------- Tiles */
+
+.tile {
+	display: flex;
+	flex-direction: column;
+	gap: 0.875rem;
+	min-width: 0;
+	padding: 1.25rem;
+	border: 1px solid var(--po-border);
+	border-radius: var(--po-radius);
+	background: var(--po-tile);
+	box-shadow: var(--po-shadow);
+}
+
+.tile__head {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 0.5rem;
+}
+
+.tile__head--wrap {
+	flex-wrap: wrap;
+}
+
+.tile__head h2 {
+	font-size: 1rem;
+	font-weight: 700;
+}
+
+.tile__meta {
+	color: var(--po-muted);
+	font-size: 0.75rem;
+	font-weight: 400;
+}
+
+/* KPI tiles */
+
+.kpi {
+	justify-content: space-between;
+	position: relative;
+	overflow: hidden;
+}
+
+.kpi::after {
+	content: "";
+	position: absolute;
+	inset: auto 0 0 0;
+	height: 0.25rem;
+	background: var(--kpi-accent, var(--po-brand));
+}
+
+.kpi--accent-amber { --kpi-accent: var(--st-pending); }
+.kpi--accent-red   { --kpi-accent: var(--st-overdue); }
+.kpi--accent-green { --kpi-accent: var(--st-delivered); }
+
+.kpi__value {
+	font-size: clamp(1.75rem, 3vw, 2.5rem);
+	font-weight: 700;
+	letter-spacing: -0.03em;
+	line-height: 1.1;
+	font-variant-numeric: tabular-nums;
+}
+
+.kpi__hint {
+	display: flex;
+	gap: 0.35rem;
+	color: var(--po-muted);
+	font-size: 0.8125rem;
+}
+
+/* Hero tile */
+
+.tile--hero {
+	--kpi-accent: transparent;
+	justify-content: space-between;
+	color: #fff;
+	background:
+		radial-gradient(120% 90% at 100% 0%, rgba(255, 255, 255, 0.18), transparent 55%),
+		linear-gradient(135deg, #0057d2 0%, #0070f2 45%, #5d36ff 100%);
+}
+
+.tile--hero .tile__label,
+.tile--hero .kpi__hint {
+	color: rgba(255, 255, 255, 0.82);
+}
+
+.tile--hero .kpi__value {
+	font-size: clamp(2.25rem, 4.5vw, 3.5rem);
+}
+
+.budget {
+	display: grid;
+	gap: 0.4rem;
+	padding: 0.875rem 1rem;
+	border-radius: 0.75rem;
+	background: rgba(255, 255, 255, 0.14);
+}
+
+.budget__row {
+	display: flex;
+	justify-content: space-between;
+}
+
+.budget__foot {
+	font-size: 0.75rem;
+	color: rgba(255, 255, 255, 0.82);
+}
+
+/* ---------------------------------------------------------------- Native meter / progress */
+
+.po-app meter,
+.po-app progress {
+	appearance: none;
+	display: block;
+	width: 100%;
+	height: 0.5rem;
+	border: 0;
+	border-radius: 999px;
+	overflow: hidden;
+	background: color-mix(in srgb, var(--po-muted) 18%, transparent);
+}
+
+/* WebKit / Blink */
+.po-app meter::-webkit-meter-bar { background: transparent; border: 0; height: 100%; }
+.po-app meter::-webkit-meter-optimum-value { background: var(--bar-color, var(--po-brand)); border-radius: 999px; }
+.po-app meter::-webkit-meter-suboptimum-value { background: var(--st-pending); border-radius: 999px; }
+.po-app meter::-webkit-meter-even-less-good-value { background: var(--st-overdue); border-radius: 999px; }
+.po-app progress::-webkit-progress-bar { background: transparent; }
+.po-app progress::-webkit-progress-value { background: var(--bar-color, var(--po-brand)); border-radius: 999px; transition: inline-size 0.4s ease, block-size 0.4s ease; }
+/* Firefox */
+.po-app meter::-moz-meter-bar { background: var(--bar-color, var(--po-brand)); border-radius: 999px; }
+.po-app progress::-moz-progress-bar { background: var(--bar-color, var(--po-brand)); border-radius: 999px; }
+
+.budget__meter {
+	--bar-color: #fff;
+	background: rgba(255, 255, 255, 0.25);
+}
+
+/* ---------------------------------------------------------------- Monthly spend chart */
+
+.spend-chart {
+	flex: 1;
+	display: grid;
+	grid-auto-flow: column;
+	grid-auto-columns: minmax(0, 1fr);
+	gap: 0.75rem;
+	min-height: 12rem;
+}
+
+.spend-chart__col {
+	display: grid;
+	grid-template-rows: auto 1fr auto;
+	justify-items: center;
+	gap: 0.35rem;
+}
+
+.spend-chart__value {
+	color: var(--po-muted);
+	font-size: 0.6875rem;
+	font-variant-numeric: tabular-nums;
+}
+
+/* A native <progress>, turned vertical with CSS only */
+.po-app .spend-chart__bar {
+	--bar-color: linear-gradient(to top, #0070f2, #5d36ff);
+	width: min(2.75rem, 100%);
+	height: 100%;
+	border-radius: 0.5rem;
+	writing-mode: vertical-lr;
+	direction: rtl;
+}
+
+.po-app .spend-chart__bar::-webkit-progress-value { border-radius: 0.5rem; }
+
+.spend-chart__label {
+	font-weight: 600;
+	font-size: 0.75rem;
+}
+
+/* ---------------------------------------------------------------- Status colours via data-status */
+
+[data-status="Pending"]   { --status-color: var(--st-pending); }
+[data-status="Approved"]  { --status-color: var(--st-approved); }
+[data-status="Ordered"]   { --status-color: var(--st-ordered); }
+[data-status="InTransit"] { --status-color: var(--st-intransit); }
+[data-status="Delivered"] { --status-color: var(--st-delivered); }
+[data-status="Overdue"]   { --status-color: var(--st-overdue); }
+[data-status="Rejected"]  { --status-color: var(--st-rejected); }
+
+.pill {
+	flex-shrink: 0;
+	padding: 0.15rem 0.6rem;
+	border-radius: 999px;
+	font-size: 0.6875rem;
+	font-weight: 700;
+	white-space: nowrap;
+	color: var(--status-color, var(--po-muted));
+	background: color-mix(in srgb, var(--status-color, var(--po-muted)) 12%, transparent);
+}
+
+.dot {
+	width: 0.6rem;
+	height: 0.6rem;
+	border-radius: 50%;
+	background: var(--status-color);
+}
+
+/* Status list */
+
+.status-list {
+	display: grid;
+	gap: 0.75rem;
+}
+
+.status-list__row {
+	display: grid;
+	grid-template-columns: auto 1fr auto;
+	align-items: center;
+	column-gap: 0.5rem;
+	row-gap: 0.3rem;
+}
+
+.status-list__count {
+	font-variant-numeric: tabular-nums;
+}
+
+.status-list__bar {
+	--bar-color: var(--status-color);
+	grid-column: 1 / -1;
+}
+
+.po-app .status-list__bar {
+	height: 0.375rem;
+}
+
+/* ---------------------------------------------------------------- Approval queue */
+
+.approvals {
+	display: grid;
+	gap: 0.5rem;
+}
+
+.approvals__row {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) auto;
+	align-items: center;
+	gap: 0.25rem 0.75rem;
+	padding: 0.75rem;
+	border-radius: 0.75rem;
+	background: color-mix(in srgb, var(--st-pending) 6%, transparent);
+	animation: slide-in 0.35s ease both;
+}
+
+.approvals__info {
+	display: grid;
+	min-width: 0;
+}
+
+.approvals__info span,
+.approvals__info small {
+	overflow: hidden;
+	white-space: nowrap;
+	text-overflow: ellipsis;
+}
+
+.approvals__info small,
+.supplier-cell small {
+	color: var(--po-muted);
+}
+
+.approvals__amount {
+	font-weight: 700;
+	font-variant-numeric: tabular-nums;
+}
+
+.approvals__actions {
+	grid-column: 1 / -1;
+	display: flex;
+	gap: 0.5rem;
+	justify-content: flex-end;
+}
+
+/* empty state without JavaScript: only visible when the bound list has no children */
+.empty {
+	display: none;
+	padding: 1.5rem;
+	text-align: center;
+	color: var(--po-muted);
+	border: 1px dashed color-mix(in srgb, var(--po-muted) 40%, transparent);
+	border-radius: 0.75rem;
+}
+
+.approvals:empty {
+	display: none;
+}
+
+.approvals:empty + .empty {
+	display: block;
+}
+
+@keyframes slide-in {
+	from { opacity: 0; transform: translateY(0.5rem); }
+	to { opacity: 1; transform: none; }
+}
+
+/* ---------------------------------------------------------------- Category spend */
+
+.category-list {
+	display: grid;
+	gap: 0.75rem;
+}
+
+.category-list__row {
+	display: grid;
+	grid-template-columns: 1fr auto;
+	gap: 0.3rem 0.5rem;
+}
+
+.category-list__row dd {
+	font-weight: 600;
+	font-variant-numeric: tabular-nums;
+}
+
+.category-list__meter {
+	--bar-color: #07838f;
+	grid-column: 1 / -1;
+}
+
+/* ---------------------------------------------------------------- PO cards */
+
+.order-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+	gap: 0.75rem;
+}
+
+.order-card {
+	display: flex;
+	flex-direction: column;
+	gap: 0.75rem;
+	padding: 1rem;
+	border: 1px solid color-mix(in srgb, var(--po-muted) 18%, transparent);
+	border-top: 0.25rem solid var(--status-color);
+	border-radius: 0.875rem;
+	background: var(--po-tile);
+	cursor: pointer;
+	transition: transform 0.15s ease, box-shadow 0.15s ease;
+	animation: slide-in 0.3s ease both;
+}
+
+.order-card:hover {
+	transform: translateY(-2px);
+	box-shadow: var(--po-shadow);
+}
+
+.order-card__head {
+	display: flex;
+	align-items: center;
+	gap: 0.6rem;
+}
+
+.order-card__title {
+	flex: 1;
+	min-width: 0;
+}
+
+.order-card__title h3 {
+	font-size: 0.9375rem;
+	white-space: nowrap;
+}
+
+.tile__head h2 .tile__meta {
+	margin-left: 0.4rem;
+}
+
+.po-segmented {
+	max-width: 100%;
+}
+
+.order-card__title p {
+	overflow: hidden;
+	white-space: nowrap;
+	text-overflow: ellipsis;
+	color: var(--po-muted);
+	font-size: 0.75rem;
+}
+
+.order-card__amount {
+	font-size: 1.375rem;
+	font-weight: 700;
+	letter-spacing: -0.02em;
+	font-variant-numeric: tabular-nums;
+}
+
+.order-card__facts {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 0.5rem;
+}
+
+.order-card__facts dt,
+.kv dt {
+	color: var(--po-muted);
+	font-size: 0.6875rem;
+}
+
+.order-card__facts dd {
+	overflow: hidden;
+	white-space: nowrap;
+	text-overflow: ellipsis;
+	font-size: 0.8125rem;
+	font-weight: 600;
+}
+
+.order-card__foot {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	margin-top: auto;
+}
+
+.prio {
+	font-size: 0.75rem;
+	color: var(--po-muted);
+}
+
+.prio::before {
+	content: "";
+	display: inline-block;
+	width: 0.5rem;
+	height: 0.5rem;
+	margin-right: 0.35rem;
+	border-radius: 50%;
+	background: var(--prio-color, var(--po-muted));
+}
+
+[data-priority="High"]   { --prio-color: var(--st-overdue); }
+[data-priority="Medium"] { --prio-color: var(--st-pending); }
+[data-priority="Low"]    { --prio-color: var(--st-delivered); }
+
+/* ---------------------------------------------------------------- Avatars */
+
+.avatar {
+	display: inline-grid;
+	place-items: center;
+	flex-shrink: 0;
+	width: 2.25rem;
+	height: 2.25rem;
+	border-radius: 0.625rem;
+	font-size: 0.75rem;
+	font-weight: 700;
+	color: #fff;
+	background: linear-gradient(135deg, #0070f2, #5d36ff);
+}
+
+.avatar--sm { width: 1.75rem; height: 1.75rem; font-size: 0.625rem; border-radius: 0.5rem; }
+.avatar--lg { width: 3rem; height: 3rem; font-size: 1rem; border-radius: 0.875rem; }
+
+/* ---------------------------------------------------------------- Detail tile */
+
+.tile--detail {
+	border-top: 0.25rem solid var(--status-color, var(--po-brand));
+}
+
+.tile--detail .tile__head h2 {
+	font-size: 1.25rem;
+}
+
+.supplier-card {
+	display: flex;
+	align-items: center;
+	gap: 0.75rem;
+	padding: 0.75rem;
+	border-radius: 0.75rem;
+	background: color-mix(in srgb, var(--po-brand) 6%, transparent);
+}
+
+.supplier-card address {
+	display: grid;
+	font-style: normal;
+}
+
+.supplier-card a {
+	color: var(--po-brand);
+	text-decoration: none;
+}
+
+.supplier-card a:hover {
+	text-decoration: underline;
+}
+
+/* Native tables */
+
+.po-app table {
+	width: 100%;
+	border-collapse: collapse;
+	font-variant-numeric: tabular-nums;
+}
+
+.po-app th,
+.po-app td {
+	padding: 0.5rem 0.4rem;
+	text-align: left;
+	border-bottom: 1px solid color-mix(in srgb, var(--po-muted) 15%, transparent);
+}
+
+.po-app thead th {
+	color: var(--po-muted);
+	font-size: 0.6875rem;
+	font-weight: 600;
+	text-transform: uppercase;
+	letter-spacing: 0.05em;
+}
+
+.po-app tfoot th,
+.po-app tfoot td {
+	border-bottom: 0;
+	font-weight: 700;
+}
+
+.po-app .num {
+	text-align: right;
+	white-space: nowrap;
+}
+
+.po-app tbody tr:hover {
+	background: color-mix(in srgb, var(--po-brand) 4%, transparent);
+}
+
+.supplier-cell {
+	display: flex;
+	align-items: center;
+	gap: 0.5rem;
+}
+
+.supplier-cell > div {
+	display: grid;
+}
+
+.detail-more summary {
+	cursor: pointer;
+	font-weight: 600;
+	color: var(--po-brand);
+}
+
+.kv {
+	display: grid;
+	grid-template-columns: auto 1fr;
+	gap: 0.35rem 1rem;
+	margin-top: 0.75rem;
+	align-items: baseline;
+}
+
+/* ---------------------------------------------------------------- Timeline */
+
+.timeline {
+	display: grid;
+	gap: 0;
+}
+
+.timeline__item {
+	display: grid;
+	grid-template-columns: auto 1fr;
+	column-gap: 0.75rem;
+	position: relative;
+	padding: 0 0 0.875rem 1.25rem;
+	border-left: 2px solid color-mix(in srgb, var(--po-muted) 20%, transparent);
+}
+
+.timeline__item:last-child {
+	padding-bottom: 0;
+}
+
+.timeline__item::before {
+	content: "";
+	position: absolute;
+	left: -0.4rem;
+	top: 0.15rem;
+	width: 0.7rem;
+	height: 0.7rem;
+	border-radius: 50%;
+	background: var(--status-color);
+	box-shadow: 0 0 0 3px var(--po-tile);
+}
+
+.timeline__item time {
+	grid-column: 1 / -1;
+	color: var(--po-muted);
+	font-size: 0.75rem;
+}
+
+.timeline__item span {
+	overflow: hidden;
+	white-space: nowrap;
+	text-overflow: ellipsis;
+	color: var(--po-muted);
+}
+
+/* ---------------------------------------------------------------- Footer */
+
+.po-footer {
+	margin-top: 1.5rem;
+	text-align: center;
+	color: var(--po-muted);
+	font-size: 0.75rem;
+}
+
+.po-footer p {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: 0.3rem;
+}
+
+.po-footer code {
+	font-family: var(--sapFontFamilyMono, ui-monospace, monospace);
+	color: var(--po-text);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.po-app *,
+	.po-app *::before,
+	.po-app *::after {
+		animation: none !important;
+		transition: none !important;
+	}
+}
