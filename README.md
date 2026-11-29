@@ -14,7 +14,23 @@ npm install
 npm start          # = ui5 serve -o index.html
 ```
 
-Then open http://localhost:8080/index.html. The UI5 CLI downloads OpenUI5 1.154.0 (including `@openui5/sap.html`) on first start.
+Then open http://localhost:8080/index.html.
+
+`webapp/index.html` loads UI5 from the **OpenUI5 CDN**, pinned to the first release with `sap.html`:
+
+```html
+<script id="sap-ui-bootstrap" src="https://sdk.openui5.org/1.154.0/resources/sap-ui-core.js" ...>
+```
+
+`ui5 serve` only serves the app files, and the browser fetches UI5 from the CDN, so you need internet access. The `framework` section in `ui5.yaml` is still used by tooling such as `ui5 build` and code completion.
+
+Any static web server works too, for example `npx http-server webapp` or `python3 -m http.server -d webapp`.
+
+## Publish on GitHub Pages
+
+Because UI5 comes from the CDN, the `webapp` folder is a complete static site with no build step. `.github/workflows/pages.yml` uploads it to GitHub Pages on every push to `main`.
+
+One-time setup: in the repository, go to **Settings → Pages → Build and deployment → Source** and choose **GitHub Actions**. Then push to `main` or run the workflow manually from the Actions tab. The site will be at `https://<user>.github.io/<repo>/`.
 
 ## How native HTML is enabled
 
@@ -72,8 +88,9 @@ These were checked against the published `@openui5/sap.html` and `@openui5/sap.u
 
 ```
 ui5.yaml                 UI5 tooling config (OpenUI5 1.154.0 + sap.html)
+.github/workflows/pages.yml  deploys webapp/ to GitHub Pages
 webapp/
-  index.html             bootstrap with ComponentSupport
+  index.html             bootstrap from the OpenUI5 CDN with ComponentSupport
   manifest.json          app descriptor, JSON model, css resource
   Component.js           allows the mailto: URL scheme
   view/Main.view.xml     the bento dashboard in native HTML
