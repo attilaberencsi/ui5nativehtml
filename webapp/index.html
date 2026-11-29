@@ -4,9 +4,14 @@
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
 	<title>Purchase Order Bento · Native HTML in UI5</title>
+	<!--
+		UI5 is loaded from the OpenUI5 CDN (pinned to 1.154.0, the first release with sap.html),
+		so the webapp folder runs on any static host such as GitHub Pages. "ui5 serve" still works:
+		it serves the app files, and the browser fetches UI5 itself from the CDN.
+	-->
 	<script
 		id="sap-ui-bootstrap"
-		src="resources/sap-ui-core.js"
+		src="https://sdk.openui5.org/1.154.0/resources/sap-ui-core.js"
 		data-sap-ui-theme="sap_horizon"
 		data-sap-ui-async="true"
 		data-sap-ui-compat-version="edge"
